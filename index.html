@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mita Angraeni — CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            color: #2d3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 16px;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            background: #121a22;
+            color: #d0dce8;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #5b9bd5; border-radius: 10px; }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            position: fixed;
+            top: 14px;
+            right: 16px;
+            z-index: 100;
+            display: flex;
+            gap: 6px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            padding: 6px 10px;
+            border-radius: 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        body.dark .topbar { background: rgba(18,26,34,0.8); }
+
+        .topbar button {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            background: #e8edf2;
+            color: #4a6a8a;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark .topbar button { background: #1a2a3a; color: #8ab0d0; }
+        .topbar button:hover { transform: scale(1.08); }
+        .topbar button.primary { background: #5b9bd5; color: #fff; }
+        .topbar button.primary:hover { background: #4a8ac4; }
+
+        /* ===== KARTU ===== */
+        .kartu {
+            max-width: 620px;
+            width: 100%;
+            background: #fff;
+            border-radius: 28px;
+            box-shadow: 0 12px 48px rgba(0,0,0,0.04);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        body.dark .kartu { background: #1a2632; box-shadow: 0 12px 48px rgba(0,0,0,0.2); }
+
+        /* ===== HEADER ===== */
+        .head {
+            background: linear-gradient(135deg, #2c5f8a, #5b9bd5);
+            padding: 32px 28px 22px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        body.dark .head { background: linear-gradient(135deg, #1a3a5a, #2a5a7a); }
+
+        .avatar-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            border: 3px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .avatar-box:hover { transform: scale(1.06) rotate(-5deg); }
+
+        .head-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .head-text .pgl { font-size: 13px; opacity: 0.75; }
+        .head-text .role {
+            font-size: 11px;
+            font-weight: 600;
+            opacity: 0.55;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .head-kontak {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            font-size: 11px;
+            opacity: 0.65;
+            margin-top: 6px;
+        }
+
+        .head-kontak span { display: flex; align-items: center; gap: 3px; }
+
+        /* ===== BODY ===== */
+        .body-kartu { padding: 24px 24px 20px; }
+
+        /* ===== ACCORDION ===== */
+        .accordion { display: flex; flex-direction: column; gap: 8px; }
+
+        .acc-item {
+            background: #f7f9fb;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(91,155,213,0.04);
+            transition: all 0.25s;
+        }
+
+        body.dark .acc-item { background: #1e2c3a; border-color: rgba(91,155,213,0.06); }
+
+        .acc-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .acc-header:hover { background: rgba(91,155,213,0.04); }
+        body.dark .acc-header:hover { background: rgba(91,155,213,0.04); }
+
+        .acc-header .icon { font-size: 18px; width: 28px; text-align: center; }
+
+        .acc-header .label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c5f8a;
+            flex: 1;
+        }
+
+        body.dark .acc-header .label { color: #8ab8d8; }
+
+        .acc-header .arrow {
+            font-size: 12px;
+            color: #5b9bd5;
+            transition: transform 0.3s;
+        }
+
+        .acc-item.open .acc-header .arrow { transform: rotate(180deg); }
+
+        .acc-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 18px;
+        }
+
+        .acc-item.open .acc-body {
+            max-height: 600px;
+            padding: 0 18px 18px;
+        }
+
+        /* ===== CONTENT ===== */
+        .acc-body p {
+            font-size: 14px;
+            color: #4a6a7a;
+            line-height: 1.85;
+            margin-bottom: 8px;
+        }
+
+        body.dark .acc-body p { color: #a0b8c8; }
+
+        .acc-body p:last-child { margin-bottom: 0; }
+
+        .acc-body p strong { color: #2c5f8a; }
+        body.dark .acc-body p strong { color: #8ab8d8; }
+
+        .acc-body .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .acc-body .tag {
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #e8f0f8;
+            color: #2c5f8a;
+            transition: all 0.2s;
+        }
+
+        body.dark .acc-body .tag { background: #1a2a3a; color: #8ab8d8; }
+
+        .acc-body .tag:hover {
+            background: #5b9bd5;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        body.dark .acc-body .tag:hover { background: #5b9bd5; color: #fff; }
+
+        .acc-body .tag.hobi { background: #e0f0e8; color: #2a6a5a; }
+        body.dark .acc-body .tag.hobi { background: #1a2a2a; color: #7ab8a8; }
+        .acc-body .tag.hobi:hover { background: #4a9a8a; color: #fff; }
+        body.dark .acc-body .tag.hobi:hover { background: #4a9a8a; color: #fff; }
+
+        /* Timeline */
+        .tl-item {
+            position: relative;
+            padding: 0 0 14px 22px;
+            border-left: 2px solid #b0d0e8;
+            margin-left: 6px;
+        }
+
+        body.dark .tl-item { border-left-color: rgba(91,155,213,0.2); }
+
+        .tl-item:last-child { padding-bottom: 0; border-left-color: transparent; }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5b9bd5;
+        }
+
+        .tl-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c5f8a;
+        }
+
+        body.dark .tl-item h4 { color: #8ab8d8; }
+
+        .tl-meta {
+            font-size: 12px;
+            font-weight: 600;
+            color: #5b9bd5;
+        }
+
+        body.dark .tl-meta { color: #7aa8c8; }
+
+        .tl-inst {
+            font-size: 12px;
+            color: #8a9aaa;
+            margin-bottom: 3px;
+        }
+
+        body.dark .tl-inst { color: #7a8a9a; }
+
+        .tl-item p { font-size: 14px !important; }
+
+        .tl-item ul { list-style: none; margin-top: 4px; }
+
+        .tl-item ul li {
+            font-size: 13px;
+            color: #4a6a7a;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 3px;
+        }
+
+        body.dark .tl-item ul li { color: #a0b8c8; }
+
+        .tl-item ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #5b9bd5;
+            font-size: 10px;
+        }
+
+        /* Info */
+        .info-row {
+            display: flex;
+            gap: 8px;
+            font-size: 13px;
+            color: #4a6a7a;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(91,155,213,0.03);
+        }
+
+        body.dark .info-row { color: #a0b8c8; border-bottom-color: rgba(91,155,213,0.03); }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-row .lbl {
+            font-weight: 600;
+            min-width: 55px;
+            color: #5b9bd5;
+        }
+
+        body.dark .info-row .lbl { color: #7aa8c8; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #a0b8c8;
+            padding: 14px 0 4px;
+        }
+
+        /* ===== FADE ===== */
+        .fade {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: all 0.5s ease-out;
+        }
+
+        .fade.show { opacity: 1; transform: translateY(0); }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .topbar { display: none !important; }
+            body { background: #fff !important; padding: 20px !important; }
+            .kartu { box-shadow: none !important; border: 1px solid #ddd !important; }
+            .head { background: #2c5f8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .acc-body { max-height: none !important; padding: 0 18px 18px !important; }
+            .acc-item { break-inside: avoid; border: 1px solid #eee !important; }
+            .fade { opacity: 1 !important; transform: none !important; }
+            .arrow { display: none !important; }
+        }
+
+        @media (max-width: 460px) {
+            body { padding: 20px 10px; }
+            .head { padding: 22px 16px 18px; gap: 14px; }
+            .avatar-box { width: 65px; height: 65px; font-size: 26px; }
+            .head-text h1 { font-size: 20px; }
+            .body-kartu { padding: 16px 14px 14px; }
+            .acc-header { padding: 12px 14px; }
+            .acc-body { padding: 0 14px; }
+            .acc-item.open .acc-body { padding: 0 14px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <button id="darkBtn">🌙</button>
+        <button id="printBtn" class="primary">🖨️</button>
+        <button id="topBtn">⬆</button>
+    </div>
+
+    <div class="kartu fade show">
+
+        <!-- ===== HEADER ===== -->
+        <div class="head">
+            <div class="avatar-box">🏃‍♀️</div>
+            <div class="head-text">
+                <h1>Mita Angraeni</h1>
+                <div class="pgl">✨ Panggilan <strong>Mita</strong></div>
+                <div class="role">Mahasiswa Sistem Komputer · Multimedia · Fotografi</div>
+                <div class="head-kontak">
+                    <span>📍 Serang, Banten</span>
+                    <span>🎓 Universitas Pamulang</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BODY ===== -->
+        <div class="body-kartu">
+
+            <div class="accordion">
+
+                <!-- PROFIL -->
+                <div class="acc-item fade open">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">👤</span>
+                        <span class="label">Profil</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>
+                            Halo! Perkenalkan, nama saya <strong>Mita Angraeni</strong>, 
+                            biasa dipanggil <strong>Mita</strong>. Saya adalah seorang 
+                            mahasiswa <strong>Sistem Komputer</strong> di Universitas 
+                            Pamulang PSDKU Serang. Sebelumnya saya menempuh pendidikan 
+                            di <strong>SMKN 3 Kota Serang</strong> dengan jurusan 
+                            <strong>Multimedia</strong>, dan sebelumnya di 
+                            <strong>SMPN 19 Kota Serang</strong>.
+                        </p>
+                        <p>
+                            Saya memiliki pengalaman Praktik Kerja Lapangan (PKL) selama 
+                            <strong>2 bulan</strong> di <strong>Dinas Tenaga Kerja dan 
+                            Transmigrasi Kabupaten Serang (Disnakertrans)</strong>, di 
+                            mana saya bertugas mencetak <strong>Kartu AK-1</strong> 
+                            sebagai bagian dari pelayanan publik kepada masyarakat.
+                        </p>
+                        <p>
+                            Selain itu, saya juga pernah menjadi <strong>pengajar 
+                            pramuka di Sekolah Dasar</strong>, yang mengajarkan saya 
+                            tentang kesabaran, tanggung jawab, dan cara berkomunikasi 
+                            dengan baik. Saya memiliki keahlian di bidang 
+                            <strong>editing</strong> dan <strong>fotografi</strong>, 
+                            serta hobi <strong>olahraga</strong> yang membuat saya 
+                            tetap aktif dan bersemangat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- HOBI -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">🏃‍♀️</span>
+                        <span class="label">Hobi</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>
+                            Hobi utama saya adalah <strong>olahraga</strong>. Saya 
+                            sangat menyukai berbagai aktivitas fisik seperti lari, 
+                            senam, dan olahraga ringan lainnya. Olahraga membuat saya 
+                            tetap bugar, segar, dan membantu saya menjaga fokus dalam 
+                            menjalani aktivitas sehari-hari. Saya percaya bahwa tubuh 
+                            yang sehat mendukung pikiran yang sehat dan produktif.
+                        </p>
+                        <p>
+                            Selain olahraga, saya juga menikmati <strong>fotografi</strong> 
+                            — mengabadikan momen-momen indah di sekitar saya. Fotografi 
+                            bagi saya adalah cara untuk mengekspresikan kreativitas dan 
+                            melihat dunia dari sudut pandang yang berbeda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PENDIDIKAN -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">🎓</span>
+                        <span class="label">Pendidikan</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>Berikut adalah riwayat pendidikan yang telah saya tempuh:</p>
+                        <div class="tl-item">
+                            <h4>S1 Sistem Komputer</h4>
+                            <div class="tl-meta">2024 — Sekarang</div>
+                            <div class="tl-inst">Universitas Pamulang PSDKU Serang</div>
+                            <p>Program Studi Sistem Komputer, Fakultas Ilmu Komputer.</p>
+                        </div>
+                        <div class="tl-item">
+                            <h4>SMKN 3 Kota Serang</h4>
+                            <div class="tl-meta">Jurusan Multimedia</div>
+                            <div class="tl-inst">Sekolah Menengah Kejuruan</div>
+                            <p>Mempelajari desain grafis, editing video, fotografi, animasi, dan pengembangan konten digital.</p>
+                        </div>
+                        <div class="tl-item">
+                            <h4>SMPN 19 Kota Serang</h4>
+                            <div class="tl-meta">Sekolah Menengah Pertama</div>
+                            <div class="tl-inst">SMP Negeri 19 Kota Serang</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KEAHLIAN -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">⚡</span>
+                        <span class="label">Keahlian</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>Berikut adalah keahlian yang saya miliki:</p>
+                        <div class="tags">
+                            <span class="tag">🎨 Editing</span>
+                            <span class="tag">📸 Fotografi</span>
+                            <span class="tag">💻 Komputer</span>
+                            <span class="tag">📄 Microsoft Word</span>
+                            <span class="tag">🎬 Editing Video</span>
+                            <span class="tag">🖼️ Desain Grafis</span>
+                            <span class="tag">📋 Administrasi</span>
+                            <span class="tag">🤝 Pelayanan Publik</span>
+                        </div>
+                        <p style="margin-top:12px;">
+                            Saya menguasai <strong>editing</strong> menggunakan berbagai 
+                            aplikasi seperti Canva dan software editing lainnya. Saya juga 
+                            memiliki kemampuan <strong>fotografi</strong> yang baik — mulai 
+                            dari pengambilan gambar hingga pengeditan hasil foto. Ditambah 
+                            dengan pengalaman komputer dan Microsoft Word, saya siap 
+                            berkontribusi di berbagai bidang kreatif maupun administrasi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PKL -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">💼</span>
+                        <span class="label">Pengalaman PKL</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>
+                            Selama <strong>2 bulan</strong> saya menjalani Praktik Kerja 
+                            Lapangan (PKL) di <strong>Dinas Tenaga Kerja dan Transmigrasi 
+                            Kabupaten Serang (Disnakertrans)</strong>. Pengalaman ini 
+                            sangat berharga bagi perkembangan diri saya.
+                        </p>
+                        <div class="tl-item">
+                            <h4>Percetakan Kartu AK-1</h4>
+                            <div class="tl-meta">Disnakertrans Kab. Serang · 2 Bulan</div>
+                            <ul>
+                                <li>
+                                    Bertugas mencetak <strong>Kartu AK-1</strong> (Kartu 
+                                    Pencari Kerja) yang diperlukan oleh masyarakat untuk 
+                                    melamar pekerjaan di berbagai perusahaan.
+                                </li>
+                                <li>
+                                    Memberikan <strong>pelayanan publik</strong> kepada para 
+                                    pencari kerja yang datang, memastikan proses pembuatan 
+                                    kartu berjalan dengan lancar dan tepat waktu.
+                                </li>
+                                <li>
+                                    Mengelola data administrasi dan membantu verifikasi 
+                                    kelengkapan dokumen persyaratan.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PENGALAMAN LAIN -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">🌟</span>
+                        <span class="label">Pengalaman Lain</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <p>
+                            Selain PKL, saya juga memiliki pengalaman berharga lainnya:
+                        </p>
+                        <div class="tl-item">
+                            <h4>Pengajar Pramuka di SD</h4>
+                            <div class="tl-meta">Sekolah Dasar</div>
+                            <p>
+                                Saya pernah menjadi <strong>pengajar pramuka</strong> di 
+                                Sekolah Dasar. Pengalaman ini mengajarkan saya banyak hal, 
+                                mulai dari cara berkomunikasi dengan anak-anak, kesabaran 
+                                dalam mengajar, tanggung jawab sebagai pembimbing, hingga 
+                                cara mengelola kelas dengan baik. Saya juga belajar 
+                                tentang kerja sama tim dan kepemimpinan selama mengajar 
+                                kegiatan pramuka.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMASI -->
+                <div class="acc-item fade">
+                    <div class="acc-header" onclick="toggleAcc(this)">
+                        <span class="icon">📌</span>
+                        <span class="label">Informasi</span>
+                        <span class="arrow">▾</span>
+                    </div>
+                    <div class="acc-body">
+                        <div class="info-row">
+                            <span class="lbl">🏅 Sertifikat</span>
+                            <span>LSP (Lembaga Sertifikasi Profesi) — Multimedia</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="lbl">🌐 Bahasa</span>
+                            <span>Bahasa Indonesia (Aktif / Native)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="lbl">📍 Domisili</span>
+                            <span>Kota Serang, Provinsi Banten</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="lbl">🎯 Minat</span>
+                            <span>Editing, Fotografi, Desain, Olahraga</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer">© 2026 Mita Angraeni · Klik section untuk buka ✿</div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleAcc(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.acc-item').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        (function() {
+            const body = document.body;
+            const darkBtn = document.getElementById('darkBtn');
+
+            if (localStorage.getItem('cvDark') === '1') {
+                body.classList.add('dark');
+                darkBtn.textContent = '☀️';
+            }
+
+            darkBtn.addEventListener('click', function() {
+                body.classList.toggle('dark');
+                const isDark = body.classList.contains('dark');
+                localStorage.setItem('cvDark', isDark ? '1' : '0');
+                darkBtn.textContent = isDark ? '☀️' : '🌙';
+            });
+
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+            document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            const els = document.querySelectorAll('.fade');
+            function check() {
+                const h = window.innerHeight;
+                els.forEach(el => {
+                    if (el.getBoundingClientRect().top < h - 50) el.classList.add('show');
+                });
+            }
+            check();
+            let tick = false;
+            window.addEventListener('scroll', () => {
+                if (!tick) {
+                    window.requestAnimationFrame(() => { check(); tick = false; });
+                    tick = true;
+                }
+            });
+            window.addEventListener('resize', check);
+
+            document.addEventListener('keydown', e => {
+                if ((e.key === 'd' || e.key === 'D') && !e.ctrlKey && !e.metaKey && !e.altKey) darkBtn.click();
+            });
+        })();
+    </script>
+
+</body>
+</html>
